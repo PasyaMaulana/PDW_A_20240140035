@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiMaba - Form Pendaftaran</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="styles/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-maba sticky-top">
+        <div class="container d-flex align-items-center">
+            <a class="navbar-brand" href="index.html">
+                <div class="brand-icon"><i class="bi bi-mortarboard-fill"></i></div>
+                <div>
+                    SiMaba
+                    <span class="brand-sub">Pendaftaran Mahasiswa Baru</span>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="bi bi-house-door"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="daftar.html"><i class="bi bi-pencil-square"></i> Daftar Sekarang</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://pddikti.kemdiktisaintek.go.id" target="_blank"><i class="bi bi-box-arrow-up-right"></i> PDDikti</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="hero-section" style="padding: 40px 0 35px;">
+        <div class="container position-relative">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-2" style="font-size: 0.82rem;">
+                    <li class="breadcrumb-item"><a href="index.html" style="color: #94a3b8;">Home</a></li>
+                    <li class="breadcrumb-item" style="color: #5eead4;">Formulir Pendaftaran</li>
+                </ol>
+            </nav>
+            <span class="hero-badge"><i class="bi bi-clock"></i> Pendaftaran Dibuka s/d 31 Agustus 2026</span>
+            <h1 style="font-size: 2rem;">Formulir <span class="text-highlight">Pendaftaran</span></h1>
+            <p style="font-size: 1rem;">Lengkapi data diri kamu di bawah ini. Pastikan semua informasi yang diisi benar dan akurat.</p>
+        </div>
+    </section>
+
+    <!-- FORM -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+
+                <!-- Main Form -->
+                <div class="col-lg-8">
+                    <div class="form-card">
+                        <form id="formPendaftaran">
+
+                            <!-- === SECTION: Data Diri === -->
+                            <div class="form-section-title">
+                                <span class="title-icon"><i class="bi bi-person"></i></span>
+                                Data Diri
+                            </div>
+
+                            <!-- TextInput: Nama Lengkap -->
+                            <div class="mb-3">
+                                <label for="namaLengkap" class="form-label">Nama Lengkap</label>
+                                <input type="text" class="form-control" id="namaLengkap" name="nama_lengkap" placeholder="Masukkan nama lengkap sesuai ijazah" required>
+                            </div>
+
+                            <!-- TextInput: Email -->
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="contoh@email.com" required>
+                            </div>
+
+                            <!-- TextInput: No. HP -->
+                            <div class="mb-3">
+                                <label for="noHp" class="form-label">No. HP / WhatsApp</label>
+                                <input type="tel" class="form-control" id="noHp" name="no_hp" placeholder="08xxxxxxxxxx" required>
+                            </div>
+
+                            <!-- TextInput: Tempat Lahir + Tanggal Lahir -->
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="tempatLahir" class="form-label">Tempat Lahir</label>
+                                    <input type="text" class="form-control" id="tempatLahir" name="tempat_lahir" placeholder="Contoh: Yogyakarta" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="tglLahir" class="form-label">Tanggal Lahir</label>
+                                    <input type="date" class="form-control" id="tglLahir" name="tanggal_lahir" required>
+                                </div>
+                            </div>
+
+                            <!-- RadioButton: Jenis Kelamin -->
+                            <div class="mb-4">
+                                <label class="form-label">Jenis Kelamin</label>
+                                <div class="radio-card-group">
+                                    <div class="radio-card">
+                                        <input type="radio" id="laki" name="jenis_kelamin" value="laki-laki" required>
+                                        <label for="laki">
+                                            <span class="radio-icon"><i class="bi bi-gender-male" style="color: var(--secondary);"></i></span>
+                                            <span class="radio-label-text">Laki-laki</span>
+                                        </label>
+                                    </div>
+                                    <div class="radio-card">
+                                        <input type="radio" id="perempuan" name="jenis_kelamin" value="perempuan">
+                                        <label for="perempuan">
+                                            <span class="radio-icon"><i class="bi bi-gender-female" style="color: var(--danger);"></i></span>
+                                            <span class="radio-label-text">Perempuan</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- TextArea: Alamat -->
+                            <div class="mb-3">
+                                <label for="alamat" class="form-label">Alamat Lengkap</label>
+                                <textarea class="form-control" id="alamat" name="alamat" rows="3" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota, Provinsi" required></textarea>
+                            </div>
+
+                            <hr class="form-divider">
+
+                            <!-- === SECTION: Data Akademik === -->
+                            <div class="form-section-title">
+                                <span class="title-icon"><i class="bi bi-mortarboard"></i></span>
+                                Data Akademik
+                            </div>
+
+                            <!-- TextInput: Asal Sekolah -->
+                            <div class="mb-3">
+                                <label for="asalSekolah" class="form-label">Asal Sekolah (SMA/SMK/MA)</label>
+                                <input type="text" class="form-control" id="asalSekolah" name="asal_sekolah" placeholder="Contoh: SMAN 1 Yogyakarta" required>
+                            </div>
+
+                            <!-- TextInput: Tahun Lulus -->
+                            <div class="mb-3">
+                                <label for="tahunLulus" class="form-label">Tahun Lulus</label>
+                                <input type="number" class="form-control" id="tahunLulus" name="tahun_lulus" placeholder="Contoh: 2026" min="2020" max="2026" required>
+                            </div>
+
+                            <!-- Dropdown: Program Studi Pilihan 1 -->
+                            <div class="mb-3">
+                                <label for="prodi1" class="form-label">Program Studi — Pilihan 1</label>
+                                <select class="form-select" id="prodi1" name="prodi_1" required>
+                                    <option value="" disabled selected>-- Pilih Program Studi --</option>
+                                    <option value="teknik-informatika">Teknik Informatika</option>
+                                    <option value="sistem-informasi">Sistem Informasi</option>
+                                    <option value="teknik-elektro">Teknik Elektro</option>
+                                    <option value="teknik-mesin">Teknik Mesin</option>
+                                    <option value="teknik-sipil">Teknik Sipil</option>
+                                    <option value="manajemen">Manajemen</option>
+                                    <option value="akuntansi">Akuntansi</option>
+                                    <option value="ilmu-komunikasi">Ilmu Komunikasi</option>
+                                    <option value="desain-komunikasi-visual">Desain Komunikasi Visual</option>
+                                    <option value="psikologi">Psikologi</option>
+                                    <option value="hukum">Ilmu Hukum</option>
+                                    <option value="farmasi">Farmasi</option>
+                                </select>
+                            </div>
+
+                            <!-- Dropdown: Program Studi Pilihan 2 -->
+                            <div class="mb-3">
+                                <label for="prodi2" class="form-label">Program Studi — Pilihan 2 (Opsional)</label>
+                                <select class="form-select" id="prodi2" name="prodi_2">
+                                    <option value="" selected>-- Tidak Ada / Pilih Program Studi --</option>
+                                    <option value="teknik-informatika">Teknik Informatika</option>
+                                    <option value="sistem-informasi">Sistem Informasi</option>
+                                    <option value="teknik-elektro">Teknik Elektro</option>
+                                    <option value="teknik-mesin">Teknik Mesin</option>
+                                    <option value="teknik-sipil">Teknik Sipil</option>
+                                    <option value="manajemen">Manajemen</option>
+                                    <option value="akuntansi">Akuntansi</option>
+                                    <option value="ilmu-komunikasi">Ilmu Komunikasi</option>
+                                    <option value="desain-komunikasi-visual">Desain Komunikasi Visual</option>
+                                    <option value="psikologi">Psikologi</option>
+                                    <option value="hukum">Ilmu Hukum</option>
+                                    <option value="farmasi">Farmasi</option>
+                                </select>
+                            </div>
+
+                            <!-- Dropdown: Jalur Masuk -->
+                            <div class="mb-3">
+                                <label for="jalurMasuk" class="form-label">Jalur Masuk</label>
+                                <select class="form-select" id="jalurMasuk" name="jalur_masuk" required>
+                                    <option value="" disabled selected>-- Pilih Jalur Masuk --</option>
+                                    <option value="reguler">Reguler</option>
+                                    <option value="prestasi">Jalur Prestasi</option>
+                                    <option value="beasiswa">Jalur Beasiswa</option>
+                                    <option value="kip">KIP-Kuliah</option>
+                                    <option value="transfer">Transfer / Pindahan</option>
+                                </select>
+                            </div>
+
+                            <hr class="form-divider">
+
+                            <!-- === SECTION: Informasi Tambahan === -->
+                            <div class="form-section-title">
+                                <span class="title-icon"><i class="bi bi-info-circle"></i></span>
+                                Informasi Tambahan
+                            </div>
+
+                            <!-- RadioButton: Sumber Informasi -->
+                            <div class="mb-4">
+                                <label class="form-label">Dari mana kamu tahu tentang kampus ini?</label>
+                                <div class="form-sublabel">Pilih salah satu</div>
+                                <div class="radio-card-group">
+                                    <div class="radio-card">
+                                        <input type="radio" id="src1" name="sumber_info" value="medsos" required>
+                                        <label for="src1">
+                                            <span class="radio-icon"><i class="bi bi-instagram" style="color: #e1306c;"></i></span>
+                                            <span class="radio-label-text">Media Sosial</span>
+                                        </label>
+                                    </div>
+                                    <div class="radio-card">
+                                        <input type="radio" id="src2" name="sumber_info" value="teman">
+                                        <label for="src2">
+                                            <span class="radio-icon"><i class="bi bi-people" style="color: var(--secondary);"></i></span>
+                                            <span class="radio-label-text">Teman / Keluarga</span>
+                                        </label>
+                                    </div>
+                                    <div class="radio-card">
+                                        <input type="radio" id="src3" name="sumber_info" value="website">
+                                        <label for="src3">
+                                            <span class="radio-icon"><i class="bi bi-globe" style="color: var(--accent);"></i></span>
+                                            <span class="radio-label-text">Website / Google</span>
+                                        </label>
+                                    </div>
+                                    <div class="radio-card">
+                                        <input type="radio" id="src4" name="sumber_info" value="expo">
+                                        <label for="src4">
+                                            <span class="radio-icon"><i class="bi bi-calendar-event" style="color: var(--warning);"></i></span>
+                                            <span class="radio-label-text">Expo / Pameran</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Checkbox: Minat Kegiatan -->
+                            <div class="mb-4">
+                                <label class="form-label">Minat Kegiatan Kampus</label>
+                                <div class="form-sublabel">Pilih satu atau lebih kegiatan yang kamu minati</div>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="minat1" name="minat" value="organisasi">
+                                            <label class="form-check-label" for="minat1"><i class="bi bi-people-fill me-1" style="color: var(--accent);"></i>Organisasi Mahasiswa</label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="minat2" name="minat" value="olahraga">
+                                            <label class="form-check-label" for="minat2"><i class="bi bi-trophy me-1" style="color: var(--accent);"></i>UKM Olahraga</label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="minat3" name="minat" value="seni">
+                                            <label class="form-check-label" for="minat3"><i class="bi bi-palette me-1" style="color: var(--accent);"></i>UKM Seni & Budaya</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="minat4" name="minat" value="riset">
+                                            <label class="form-check-label" for="minat4"><i class="bi bi-journal-code me-1" style="color: var(--accent);"></i>Riset & Karya Ilmiah</label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="minat5" name="minat" value="volunteer">
+                                            <label class="form-check-label" for="minat5"><i class="bi bi-heart me-1" style="color: var(--accent);"></i>Volunteer / Sosial</label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="minat6" name="minat" value="wirausaha">
+                                            <label class="form-check-label" for="minat6"><i class="bi bi-lightbulb me-1" style="color: var(--accent);"></i>Kewirausahaan</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- TextArea: Motivasi -->
+                            <div class="mb-4">
+                                <label for="motivasi" class="form-label">Motivasi Mendaftar</label>
+                                <div class="form-sublabel">Ceritakan alasan kamu ingin kuliah di kampus ini (opsional)</div>
+                                <textarea class="form-control" id="motivasi" name="motivasi" rows="4" placeholder="Tuliskan motivasi kamu di sini..."></textarea>
+                            </div>
+
+                            <hr class="form-divider">
+
+                            <!-- Checkbox: Persetujuan -->
+                            <div class="mb-4">
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="setujuData" name="setuju_data" value="ya" required>
+                                    <label class="form-check-label" for="setujuData">
+                                        Saya menyatakan bahwa <strong>data yang diisi adalah benar</strong> dan dapat dipertanggungjawabkan.
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="setujuSyarat" name="setuju_syarat" value="ya" required>
+                                    <label class="form-check-label" for="setujuSyarat">
+                                        Saya menyetujui <strong>syarat dan ketentuan</strong> pendaftaran mahasiswa baru.
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="d-flex gap-3">
+                                <button type="submit" class="btn btn-primary-maba">
+                                    <i class="bi bi-send me-2"></i>Kirim Pendaftaran
+                                </button>
+                                <a href="index.html" class="btn btn-outline-maba">
+                                    <i class="bi bi-arrow-left me-2"></i>Kembali
+                                </a>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Side Panel -->
+                <div class="col-lg-4">
+
+                    <div class="side-panel mb-4">
+                        <h5><i class="bi bi-file-earmark-check" style="color: var(--accent);"></i> Dokumen yang Diperlukan</h5>
+                        <div class="panel-item">
+                            <div class="panel-icon"><i class="bi bi-file-earmark-pdf"></i></div>
+                            <div class="panel-text">
+                                <strong>Scan Ijazah / SKL</strong>
+                                Format PDF atau JPG, maks 2MB
+                            </div>
+                        </div>
+                        <div class="panel-item">
+                            <div class="panel-icon"><i class="bi bi-file-earmark-bar-graph"></i></div>
+                            <div class="panel-text">
+                                <strong>Rapor Semester 1-5</strong>
+                                Scan lengkap dengan cap sekolah
+                            </div>
+                        </div>
+                        <div class="panel-item">
+                            <div class="panel-icon"><i class="bi bi-person-badge"></i></div>
+                            <div class="panel-text">
+                                <strong>Pas Foto 3x4</strong>
+                                Background merah, formal, terbaru
+                            </div>
+                        </div>
+                        <div class="panel-item">
+                            <div class="panel-icon"><i class="bi bi-card-text"></i></div>
+                            <div class="panel-text">
+                                <strong>KTP / Kartu Pelajar</strong>
+                                Scan jelas dan masih berlaku
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="side-panel mb-4">
+                        <h5><i class="bi bi-calendar2-check" style="color: var(--warning);"></i> Jadwal Penting</h5>
+                        <div class="panel-item">
+                            <div class="panel-icon" style="background: rgba(245,158,11,0.1); color: var(--warning);"><i class="bi bi-1-circle"></i></div>
+                            <div class="panel-text">
+                                <strong>Pendaftaran Online</strong>
+                                1 Mei — 31 Agustus 2026
+                            </div>
+                        </div>
+                        <div class="panel-item">
+                            <div class="panel-icon" style="background: rgba(245,158,11,0.1); color: var(--warning);"><i class="bi bi-2-circle"></i></div>
+                            <div class="panel-text">
+                                <strong>Pengumuman Hasil</strong>
+                                15 September 2026
+                            </div>
+                        </div>
+                        <div class="panel-item">
+                            <div class="panel-icon" style="background: rgba(16,185,129,0.1); color: var(--success);"><i class="bi bi-3-circle"></i></div>
+                            <div class="panel-text">
+                                <strong>Daftar Ulang</strong>
+                                16 — 30 September 2026
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="side-panel">
+                        <h5><i class="bi bi-headset" style="color: var(--secondary);"></i> Butuh Bantuan?</h5>
+                        <div class="panel-item">
+                            <div class="panel-icon" style="background: var(--secondary-bg); color: var(--secondary);"><i class="bi bi-whatsapp"></i></div>
+                            <div class="panel-text">
+                                <strong>WhatsApp</strong>
+                                0812-3456-7890
+                            </div>
+                        </div>
+                        <div class="panel-item">
+                            <div class="panel-icon" style="background: var(--secondary-bg); color: var(--secondary);"><i class="bi bi-envelope"></i></div>
+                            <div class="panel-text">
+                                <strong>Email</strong>
+                                admisi@kampus.ac.id
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-maba">
+        <div class="container text-center">
+            <div class="footer-brand"><i class="bi bi-mortarboard-fill me-2"></i>Si<span>Maba</span></div>
+            <p class="mb-3">Sistem Pendaftaran Mahasiswa Baru — Tahun Akademik 2026/2027</p>
+            <div class="footer-links mb-3">
+                <a href="index.html">Home</a>
+                <a href="daftar.html">Daftar</a>
+                <a href="https://pddikti.kemdiktisaintek.go.id" target="_blank">PDDikti</a>
+            </div>
+            <p style="color: #475569; font-size: 0.72rem;">&copy; 2026 SiMaba. Dibuat untuk tugas PDW.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script/script.js"></script>
+</body>
+</html>
